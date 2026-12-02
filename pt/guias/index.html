@@ -25,28 +25,32 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Article",
-      "headline": "Guias para conservar a comida",
+      "@type": "CollectionPage",
+      "@id": "https://freshtrack.softapp.tech/pt/guias/#page",
+      "name": "Guias para conservar a comida",
       "description": "Guias com fontes oficiais: quanto tempo dura a comida pronta na geladeira, o que dizem a FDA, a FSA e a Vigilância Sanitária, e quando congelar.",
-      "inLanguage": "pt-BR",
-      "mainEntityOfPage": "https://freshtrack.softapp.tech/pt/guias/",
       "url": "https://freshtrack.softapp.tech/pt/guias/",
-      "image": "https://freshtrack.softapp.tech/img/og.png",
-      "datePublished": "2026-12-02",
-      "dateModified": "2026-12-02",
-      "author": {
-        "@type": "Organization",
-        "@id": "https://softapp.tech/#org",
-        "name": "SOFTAPP SOLUTIONS LLC",
-        "url": "https://softapp.tech/"
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "FreshTrack",
+        "url": "https://freshtrack.softapp.tech/"
       },
-      "publisher": {
-        "@type": "Organization",
-        "@id": "https://softapp.tech/#org",
-        "name": "SOFTAPP SOLUTIONS LLC",
-        "url": "https://softapp.tech/",
-        "logo": "https://softapp.tech/img/apple-touch-icon.png"
+      "mainEntity": {
+        "@id": "https://freshtrack.softapp.tech/pt/guias/#list"
       }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://freshtrack.softapp.tech/pt/guias/#list",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://freshtrack.softapp.tech/pt/guias/quanto-tempo-dura-comida-na-geladeira.html",
+          "name": "Quanto tempo dura a comida na geladeira"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
