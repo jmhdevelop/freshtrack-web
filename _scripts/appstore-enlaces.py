@@ -26,23 +26,23 @@ PAGES = {
     "guias/cuanto-dura-comida-congelador.html": ("es", "guia-congelador", True),
     "guias/etiquetas-nfc-tuppers.html": ("es", "guia-nfc", True),
     "guias/inventario-congelador.html": ("es", "guia-inventario", True),
-    "soporte.html": ("es", "soporte", False),
+    "soporte.html": ("es", "soporte", True),
     "en/index.html": ("en", "portada", True),
     "en/guides/index.html": ("en", "guia-indice", True),
     "en/guides/how-long-leftovers-last.html": ("en", "guia-cocinado", True),
     "en/guides/how-long-food-lasts-in-freezer.html": ("en", "guia-congelador", True),
     "en/guides/nfc-labels-food-containers.html": ("en", "guia-nfc", True),
     "en/guides/freezer-inventory.html": ("en", "guia-inventario", True),
-    "en/support.html": ("en", "soporte", False),
+    "en/support.html": ("en", "soporte", True),
     "de/index.html": ("de", "portada", True),
-    "de/support.html": ("de", "soporte", False),
+    "de/support.html": ("de", "soporte", True),
     "fr/index.html": ("fr", "portada", True),
-    "fr/assistance.html": ("fr", "soporte", False),
+    "fr/assistance.html": ("fr", "soporte", True),
     "it/index.html": ("it", "portada", True),
     "it/guide/index.html": ("it", "guia-indice", True),
     "it/guide/quanto-dura-cibo-cotto-in-frigo.html": ("it", "guia-cocinato", True),
     "it/guide/etichette-nfc-contenitori.html": ("it", "guia-nfc", True),
-    "it/supporto.html": ("it", "soporte", False),
+    "it/supporto.html": ("it", "soporte", True),
     "de/ratgeber/index.html": ("de", "guia-indice", True),
     "de/ratgeber/gekochtes-essen-kuehlschrank.html": ("de", "guia-gekocht", True),
     "de/ratgeber/nfc-etiketten-dosen.html": ("de", "guia-nfc", True),
@@ -53,7 +53,14 @@ PAGES = {
     "fr/guides/inventaire-congelateur.html": ("fr", "guide-inventaire", True),
     "it/guide/quanto-dura-cibo-cotto-in-freezer.html": ("it", "guia-freezer", True),
     "pt/index.html": ("pt", "portada", True),
-    "pt/suporte.html": ("pt", "soporte", False),
+    "pt/suporte.html": ("pt", "soporte", True),
+    # Privacidad: sin enlaces a la App Store, solo el Smart App Banner.
+    "privacidad.html": ("es", "privacidad", True),
+    "en/privacy.html": ("en", "privacidad", True),
+    "de/datenschutz.html": ("de", "privacidad", True),
+    "fr/confidentialite.html": ("fr", "privacidad", True),
+    "it/privacy.html": ("it", "privacidad", True),
+    "pt/privacidade.html": ("pt", "privacidad", True),
 }
 
 TOKENS = re.compile(
@@ -101,7 +108,8 @@ def process(rel, lang, tipo, banner):
         if BANNER.search(out):
             out = BANNER.sub(tag, out)
         else:
-            ico = re.search(r'<link rel="apple-touch-icon"[^>]*>\n', out)
+            ico = (re.search(r'<link rel="apple-touch-icon"[^>]*>\n', out)
+                   or re.search(r'<meta name="viewport"[^>]*>\n', out))  # privacidad no lleva icono
             assert ico, rel
             out = out[:ico.end()] + tag + "\n" + out[ico.end():]
     if out != html:
