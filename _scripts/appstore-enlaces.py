@@ -52,6 +52,9 @@ PAGES = {
     "fr/guides/plat-cuisine-frigo.html": ("fr", "guide-plat-cuisine", True),
     "fr/guides/inventaire-congelateur.html": ("fr", "guide-inventaire", True),
     "it/guide/quanto-dura-cibo-cotto-in-freezer.html": ("it", "guia-freezer", True),
+    "guias/caducidad-o-consumo-preferente.html": ("es", "guia-fechas", True),
+    "pt/guias/index.html": ("pt", "guia-indice", True),
+    "pt/guias/quanto-tempo-dura-comida-na-geladeira.html": ("pt", "guia-geladeira", True),
     "pt/index.html": ("pt", "portada", True),
     "pt/suporte.html": ("pt", "soporte", True),
     # Privacidad: sin enlaces a la App Store, solo el Smart App Banner.
